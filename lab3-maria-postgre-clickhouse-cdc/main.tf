@@ -62,7 +62,7 @@ resource "aws_route_table_association" "public_assoc" {
   route_table_id = aws_route_table.public_rt.id
 }
 
-# --- TURVAGRUPP (Security Group) ---
+# --- Security Group ---
 resource "aws_security_group" "cdc_sg" {
   name        = "cdc-lab-sg"
   description = "Allow SSH from my IP and all internal traffic between nodes"
