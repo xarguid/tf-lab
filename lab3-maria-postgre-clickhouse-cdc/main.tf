@@ -439,7 +439,7 @@ resource "aws_instance" "clickhouse" {
 
     docker compose -f /opt/clickhouse/docker-compose.yml up -d
 
-    # Oota, kuni ClickHouse HTTP API vastab
+    # Wait for ClickHouse to be ready to accept queries
     for i in $(seq 1 60); do
       if curl -sf "http://127.0.0.1:8123/ping" >/dev/null 2>&1; then
         break
